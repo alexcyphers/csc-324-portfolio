@@ -22,7 +22,7 @@ heading_anchors: true
 
 aux_links:
   "Group project on GitHub":
-    - "https://github.com/YOUR-ORG/YOUR-PROJECT"
+    - "https://github.com/grinnell-csc324-fall-2026/vpn"
 aux_links_new_tab: true
 
 back_to_top: true
