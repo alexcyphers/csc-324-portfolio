@@ -6,8 +6,8 @@ description: Samples of my work demonstrating the course's development competenc
 
 # If your repo is named <username>.github.io, leave baseurl empty ("").
 # Otherwise set it to "/<repo-name>", e.g. "/portfolio".
-baseurl: "/portfolio"
-url: "https://YOUR-USERNAME.github.io"
+baseurl: "/csc-324-portfolio"
+url: "https://alexcyphers.github.io"
 
 # ---------------------------------------------------------------
 # Theme: Just the Docs (built automatically by GitHub Pages)
