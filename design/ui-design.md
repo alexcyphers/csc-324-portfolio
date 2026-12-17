@@ -18,7 +18,7 @@ Advanced
 
 ## Sample
 
-My sample is the home screen and the Settings tab, which the desktop and Android apps share. The code for them is in the [app's UI folder](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui), mainly `PowerButton.kt` (the connect button), `HomeScreen.kt` (the map, status, server card, and warnings), and `SettingsScreen.kt` (the general and advanced settings).
+My sample is the home screen and the Settings tab, which the desktop and Android apps share. The code for them is in the [app's UI folder](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui), mainly PowerButton.kt (the connect button), HomeScreen.kt (the map, status, server card, and warnings), and SettingsScreen.kt (the general and advanced settings).
 
 | Not connected | Connected | Settings |
 |:--:|:--:|:--:|

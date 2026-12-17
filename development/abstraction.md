@@ -18,7 +18,7 @@ Required
 
 ## Sample
 
-My sample is the `VpnBackend` interface in [`VpnBackend.kt`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/core/src/main/kotlin/moe/sqrl/app/vpn/VpnBackend.kt#L14-L60).
+My sample is the VpnBackend interface in [VpnBackend.kt](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/core/src/main/kotlin/moe/sqrl/app/vpn/VpnBackend.kt#L14-L60).
 
 ```kotlin
 /** The link between this app and the client daemon. */
@@ -45,9 +45,9 @@ There are three versions of it, and the view model uses whichever one it is give
 
 | Implementation | Used in | What it does |
 |:---|:---|:---|
-| `DaemonBackend` | Desktop app | Sends each call as JSON over the root daemon's Unix socket, and reconnects by itself |
-| `SqrlEngine` | Android app | Runs the daemon's logic inside the app |
-| `FakeBackend` | Tests | A pretend daemon in memory that follows the real one's rules and error codes |
+| DaemonBackend | Desktop app | Sends each call as JSON over the root daemon's Unix socket, and reconnects by itself |
+| SqrlEngine | Android app | Runs the daemon's logic inside the app |
+| FakeBackend | Tests | A pretend daemon in memory that follows the real one's rules and error codes |
 
 ```kotlin
 // VpnViewModel.kt, line 45: the view model only ever sees the interface
@@ -57,27 +57,27 @@ class VpnViewModel(
     private val scope: CoroutineScope,
 ```
 
-The desktop app plugs in the real one in `Main.kt`, and the Android app does it in `SqrlApplication.kt`.
+The desktop app plugs in the real one in Main.kt, and the Android app does it in SqrlApplication.kt.
 
 ## My contributions
 
-I was in charge of the app and the user interface, so this interface, the view model that uses it (`VpnViewModel.kt`), and the screens on top of it are my part of the project. The Go daemon that `DaemonBackend` talks to is Leo's.
+I was in charge of the app and the user interface, so this interface, the view model that uses it (VpnViewModel.kt), and the screens on top of it are my part of the project. The Go daemon that DaemonBackend talks to is Leo's.
 
 ## What functionality does your code sample abstract away?
 
-The `VpnBackend` interface hides where the VPN is actually running. On Linux the real work happens in a separate program called the daemon, which runs as root, and the app talks to it over a Unix socket. On Android there is no daemon, so the same logic runs inside the app itself. In the tests it is a fake. The screens and the view model don't know which one they have, and they don't need to. They call functions like `connect()` or `servers()` and either get a result back or get an `IpcException` with an error code. In other words, the rest of the app only ever sees one VPN, no matter where that VPN is running.
+The VpnBackend interface hides where the VPN is actually running. On Linux the real work happens in a separate program called the daemon, which runs as root, and the app talks to it over a Unix socket. On Android there is no daemon, so the same logic runs inside the app itself. In the tests it is a fake. The screens and the view model don't know which one they have, and they don't need to. They call functions like connect() or servers() and either get a result back or get an IpcException with an error code. In other words, the rest of the app only ever sees one VPN, no matter where that VPN is running.
 
 ## How does it mechanically achieve abstraction?
 
-It is a Kotlin interface with one `suspend` function for each daemon command, plus a `StateFlow<DaemonLink>` that says whether the backend can be reached right now. `DaemonLink` is a sealed interface with three cases, `Connecting`, `Up`, and `Down`. Because it is sealed, the compiler forces the user interface to handle all three cases, which means a screen can't forget that the backend might be down. `Down` also comes with a reason and a hint that the app shows to the user as they are.
+It is a Kotlin interface with one suspend function for each daemon command, plus a StateFlow&lt;DaemonLink&gt; that says whether the backend can be reached right now. DaemonLink is a sealed interface with three cases, Connecting, Up, and Down. Because it is sealed, the compiler forces the user interface to handle all three cases, which means a screen can't forget that the backend might be down. Down also comes with a reason and a hint that the app shows to the user as they are.
 
-`VpnViewModel` gets its backend through its constructor, so switching which one it uses is a one-line change in `Main.kt` or `SqrlApplication.kt`. Anything messy stays inside the implementation. For example, if the daemon goes away, `DaemonBackend` keeps trying to reconnect on its own, waiting 500 ms at first and up to 5 seconds between tries. Nothing above it has to deal with that.
+VpnViewModel gets its backend through its constructor, so switching which one it uses is a one-line change in Main.kt or SqrlApplication.kt. Anything messy stays inside the implementation. For example, if the daemon goes away, DaemonBackend keeps trying to reconnect on its own, waiting 500 ms at first and up to 5 seconds between tries. Nothing above it has to deal with that.
 
 ## What purpose does this abstraction serve in your larger program?
 
-The main purpose is that I only had to write the user interface once. The desktop app and the Android app use the exact same screens and view model, with no checks for which platform they are on, because the only thing that changes is which backend gets passed in. The few things that really are different, like the QR scanner or the file picker, go through one small class called `PlatformActions` that each app fills in when it starts.
+The main purpose is that I only had to write the user interface once. The desktop app and the Android app use the exact same screens and view model, with no checks for which platform they are on, because the only thing that changes is which backend gets passed in. The few things that really are different, like the QR scanner or the file picker, go through one small class called PlatformActions that each app fills in when it starts.
 
-It also meant that I could test the whole frontend without a root daemon or a real server. All 29 view model tests and all 27 UI tests run against `FakeBackend`. Therefore, the abstraction made the app easier to build and easier to test at the same time.
+It also meant that I could test the whole frontend without a root daemon or a real server. All 29 view model tests and all 27 UI tests run against FakeBackend. Therefore, the abstraction made the app easier to build and easier to test at the same time.
 
 ---
 

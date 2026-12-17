@@ -19,7 +19,7 @@ Required
 ## Artifacts
 
 - [Personas and the techniques we used](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/interviews/personas.md)
-- Our feature list (`docs/features.md` in the repo)
+- Our feature list (docs/features.md in the repo)
 
 Our three personas, shortened:
 

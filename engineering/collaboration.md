@@ -44,7 +44,7 @@ Link: [My pull requests](https://github.com/grinnell-csc324-fall-2026/vpn/pulls?
 ### The work I did
 {: .no_toc }
 
-The app went into `main` through pull requests, the same way everyone's parts did. Opening one runs the app's whole test suite on GitHub, including `ContractTest`, which checks every message the app sends against Leo's protocol file. That way nothing of mine got merged if it didn't match what his daemon actually expects.
+The app went into main through pull requests, the same way everyone's parts did. Opening one runs the app's whole test suite on GitHub, including ContractTest, which checks every message the app sends against Leo's protocol file. That way nothing of mine got merged if it didn't match what his daemon actually expects.
 
 ### Difficulties that required communication with my peers
 {: .no_toc }
@@ -60,7 +60,7 @@ My pull requests were too big. I tended to commit in large batches once somethin
 
 ## Instance 3: Code review (server deployment)
 
-Link: [Deploy guide, `DEPLOY.md`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/DEPLOY.md#L97-L171)
+Link: [Deploy guide, DEPLOY.md](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/DEPLOY.md#L97-L171)
 
 ### The work I did
 {: .no_toc }
@@ -94,7 +94,7 @@ Nobody could tell which version of everything was the current one just by lookin
 ### Collaboration difficulties and how we resolved them
 {: .no_toc }
 
-Before we fixed it, it was hard to tell whether a bug came from new code or old code, which made everyone's debugging slower. Making a fresh branch was faster than trying to untangle the bad merge. What I took from it is to merge smaller pieces more often, so that `main` never gets that far from what everyone actually has.
+Before we fixed it, it was hard to tell whether a bug came from new code or old code, which made everyone's debugging slower. Making a fresh branch was faster than trying to untangle the bad merge. What I took from it is to merge smaller pieces more often, so that main never gets that far from what everyone actually has.
 
 ---
 

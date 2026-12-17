@@ -19,9 +19,9 @@ Required
 ## Evidence
 
 - [CI workflows](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/.github/workflows): each part of the project has its own, and it only runs when that part's files change
-- Our rule before merging, from `TESTING.md`: "Before a merge, run at least `make test`, `make race`, the desktop tests and the Android engine and screen tests."
-- A learning schedule (`docs/schedule.md`) with networking reading and videos for weeks 2 and 3
-- A design log (`DESIGN.md`, section 9) with every problem we found, what we did about it, and which test keeps it fixed
+- Our rule before merging, from TESTING.md: "Before a merge, run at least make test, make race, the desktop tests and the Android engine and screen tests."
+- A learning schedule (docs/schedule.md) with networking reading and videos for weeks 2 and 3
+- A design log (DESIGN.md, section 9) with every problem we found, what we did about it, and which test keeps it fixed
 
 | Person | Part | Language |
 |:--|:--|:--|
@@ -35,7 +35,7 @@ We split the work up by component, so each person owned one part and its tests. 
 
 Where the parts meet, we wrote down how they talk to each other and tested against it. For example, the app and the daemon share a protocol file and a set of WireGuard test configs, which means that neither side could quietly break the other.
 
-Work happened on branches and went into `main` through pull requests. CI ran the tests for whatever part changed, and the rule was to run the tests for anything you touched before you merged.
+Work happened on branches and went into main through pull requests. CI ran the tests for whatever part changed, and the rule was to run the tests for anything you touched before you merged.
 
 Early on we also read and watched networking material together on a weekly schedule, since none of us had built a VPN before. We also met in person to connect the parts and work through problems.
 

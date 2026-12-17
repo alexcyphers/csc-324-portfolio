@@ -18,7 +18,7 @@ Required
 
 ## Sample
 
-The main file for this is the app's CI workflow, [`sqrl-app-ci.yml`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/.github/workflows/sqrl-app-ci.yml#L10-L56). The other two parts are the app's Gradle build file and `ContractTest.kt`.
+The main file for this is the app's CI workflow, [sqrl-app-ci.yml](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/.github/workflows/sqrl-app-ci.yml#L10-L56). The other two parts are the app's Gradle build file and ContractTest.kt.
 
 ```yaml
 on:
@@ -62,15 +62,15 @@ The tests this runs are the app's tests, which go with my part of the project. T
 
 ## How have you automated your tests so that they both take "1-click" to run and run automatically as part of build validation?
 
-Every frontend test, including the UI tests, runs with one command, `./gradlew test` in `sqrl-app`. You can also hit the run button on the test folder in the IDE. The Compose UI tests run without opening a window, so there is no emulator or anything else to set up first. When I ran the whole suite for this portfolio, all 102 tests finished in under two minutes.
+Every frontend test, including the UI tests, runs with one command, ./gradlew test in sqrl-app. You can also hit the run button on the test folder in the IDE. The Compose UI tests run without opening a window, so there is no emulator or anything else to set up first. When I ran the whole suite for this portfolio, all 102 tests finished in under two minutes.
 
-The tests also run automatically. On GitHub, `sqrl-app-ci.yml` runs that same command on every push to `main` and every pull request that changes the app, the shared code, or the two files that the app reads from the Go side. If something fails, it uploads the test report, so you can see which test broke without running everything again yourself. Our team's rule before merging is to at least run the tests for whatever you touched.
+The tests also run automatically. On GitHub, sqrl-app-ci.yml runs that same command on every push to main and every pull request that changes the app, the shared code, or the two files that the app reads from the Go side. If something fails, it uploads the test report, so you can see which test broke without running everything again yourself. Our team's rule before merging is to at least run the tests for whatever you touched.
 
 ## Describe a specific occurrence in which your testing infrastructure saved you and/or your team work.
 
 The biggest way it saved me work was that I could build the whole app before the backend was ready. Our three parts were built separately, and connecting them all happened late. In fact, the night before the MVP presentation we were still spending hours getting the server running on AWS. If the app's tests had needed a real daemon and a real server, I couldn't have tested much of anything until then.
 
-Instead, the app's tests run against `FakeBackend`, which is a fake daemon that answers with the same results and error codes as the real one. This means that the whole time, I could build signing in, connecting, switching servers, and all of the error messages, and check them with `./gradlew test` without waiting on anyone. Also, since `ContractTest` checks the app's messages against Leo's protocol file on every run, the app and the daemon couldn't quietly drift apart while we worked on our own. If Leo changes a message, the app's tests fail and say which Kotlin type to fix, which is also how our team's written process for protocol changes works. Therefore, on the night before the MVP, all of our time could go into the server instead of the app.
+Instead, the app's tests run against FakeBackend, which is a fake daemon that answers with the same results and error codes as the real one. This means that the whole time, I could build signing in, connecting, switching servers, and all of the error messages, and check them with ./gradlew test without waiting on anyone. Also, since ContractTest checks the app's messages against Leo's protocol file on every run, the app and the daemon couldn't quietly drift apart while we worked on our own. If Leo changes a message, the app's tests fail and say which Kotlin type to fix, which is also how our team's written process for protocol changes works. Therefore, on the night before the MVP, all of our time could go into the server instead of the app.
 
 ---
 

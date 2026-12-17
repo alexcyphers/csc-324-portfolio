@@ -18,7 +18,7 @@ Required
 
 ## Sample
 
-My sample is the frontend, which is the `sqrl-shared` folder (the screens, view model and models that both apps share) and the `sqrl-app` folder (the desktop app around them) in [our repo](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7).
+My sample is the frontend, which is the sqrl-shared folder (the screens, view model and models that both apps share) and the sqrl-app folder (the desktop app around them) in [our repo](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7).
 
 This is the whole system, from our repo's diagrams:
 
@@ -30,7 +30,7 @@ And these are the app's modules:
 
 ## My contributions
 
-I designed and built the frontend, which includes the screens, `VpnViewModel`, the `VpnBackend` interface, and the desktop app shell. I also set up the AWS server that the sign-in server and gateway run on. Leo wrote the Go side, which is the daemon, the sign-in server, and the gateway, and Jake designed the SQLite database. The two diagrams are the team's and come from the repo.
+I designed and built the frontend, which includes the screens, VpnViewModel, the VpnBackend interface, and the desktop app shell. I also set up the AWS server that the sign-in server and gateway run on. Leo wrote the Go side, which is the daemon, the sign-in server, and the gateway, and Jake designed the SQLite database. The two diagrams are the team's and come from the repo.
 
 ## What architectural pattern does your program employ?
 
@@ -38,25 +38,25 @@ At the top level our program is client-server. The client on your computer talks
 
 Inside the client there is a second split. A small daemon runs as root and owns the tunnel, while the app runs as a normal user and just sends it commands. On Linux you need root to change routes and network interfaces, but I didn't want the whole app running as root, because then any bug in the user interface could mess with your network settings. So the root part stays small and the app doesn't need any special permissions.
 
-The app itself follows MVVM (model, view, view model). The Compose screens read state from a view model and call its functions, the view model talks to the `VpnBackend` interface, and only the backend knows anything about the socket.
+The app itself follows MVVM (model, view, view model). The Compose screens read state from a view model and call its functions, the view model talks to the VpnBackend interface, and only the backend knows anything about the socket.
 
 ## What components result from this pattern in your program?
 
 On my side there are four layers:
 
 - The screens (home, server picker, settings, and dialogs), which only draw the state and pass clicks along.
-- `VpnViewModel`, which holds all of the user interface state and decides what to do.
-- `VpnBackend`, which is the line between the user interface and whatever is actually running the VPN.
+- VpnViewModel, which holds all of the user interface state and decides what to do.
+- VpnBackend, which is the line between the user interface and whatever is actually running the VPN.
 - The IPC client, which speaks the daemon's protocol over the socket.
 
-Behind that are Leo's parts: `sqrl-daemon` on the user's computer, and `sqrl-auth` and `sqrl-gateway`, which run on the EC2 server I set up. The Android app is a second shell around the same screens and view model, with the daemon's logic built in.
+Behind that are Leo's parts: sqrl-daemon on the user's computer, and sqrl-auth and sqrl-gateway, which run on the EC2 server I set up. The Android app is a second shell around the same screens and view model, with the daemon's logic built in.
 
 ## What technologies and/or libraries make up each component?
 
 | Component | Technologies |
 |:---|:---|
 | Screens | Kotlin 2.4, Compose Multiplatform 1.12 (desktop), Jetpack Compose (Android), Material 3 |
-| View model | Kotlin, kotlinx-coroutines, Compose state (`mutableStateOf`) |
+| View model | Kotlin, kotlinx-coroutines, Compose state (mutableStateOf) |
 | IPC client | kotlinx-serialization, JSON lines over a Unix socket |
 | Daemon, sign-in server, gateway | Go, WireGuard, nftables, systemd |
 | Database | SQLite (Jake's) |

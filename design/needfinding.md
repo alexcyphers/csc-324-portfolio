@@ -23,14 +23,12 @@ Required
 
 These are all in the [interviews folder](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/interviews) of our repo.
 
-```text
 1. How's downloading a VPN
 2. What were the bad parts?
 3. What were the good parts?
 4. Do you know how it works?
 5. How often do you use?
 6. Do you want any more/what do you wish for?
-```
 
 ## My contributions
 

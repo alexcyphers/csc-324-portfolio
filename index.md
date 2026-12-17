@@ -52,5 +52,5 @@ Required
 
 ---
 
-All of the code links go to one commit of our repo, [`04038b4`](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7), so that the line numbers stay correct even after `main` changes. The repo is private, so you need access to open them.
+All of the code links go to one commit of our repo, [04038b4](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7), so that the line numbers stay correct even after main changes. The repo is private, so you need access to open them.
 {: .fs-3 }

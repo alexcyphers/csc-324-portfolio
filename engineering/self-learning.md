@@ -20,9 +20,9 @@ Required
 
 Tech tutorial: Compose Multiplatform
 
-The main idea my tutorial is built around is that you write the screens once, and each platform just gives them somewhere to draw. This is what that looks like in our app. The whole user interface is one function, `SqrlApp`, and both the desktop app and the Android app call it.
+The main idea my tutorial is built around is that you write the screens once, and each platform just gives them somewhere to draw. This is what that looks like in our app. The whole user interface is one function, SqrlApp, and both the desktop app and the Android app call it.
 
-Desktop (`Main.kt`):
+Desktop (Main.kt):
 
 ```kotlin
 CompositionLocalProvider(LocalPlatform provides platform) {
@@ -30,7 +30,7 @@ CompositionLocalProvider(LocalPlatform provides platform) {
 }
 ```
 
-Android (`MainActivity.kt`):
+Android (MainActivity.kt):
 
 ```kotlin
 setContent {
@@ -53,7 +53,7 @@ The code on this page is from the app, which is my part of the project.
 
 Compose Multiplatform is JetBrains' version of Jetpack Compose, which is Android's UI toolkit, that also runs on desktop. You build the user interface out of Kotlin functions that describe what the screen should look like for the current state. When the state changes, Compose redraws whatever depends on it, which means you never have to go in and update a label or a color by hand.
 
-It is what the whole sqrl app is built with. We needed a desktop app for Linux and an app for Android, and with Compose both of them use the same screens and the same view model from `sqrl-shared`. The desktop app is only about 560 lines on its own, and almost everything else is shared.
+It is what the whole sqrl app is built with. We needed a desktop app for Linux and an app for Android, and with Compose both of them use the same screens and the same view model from sqrl-shared. The desktop app is only about 560 lines on its own, and almost everything else is shared.
 
 ## Evaluate how useful the tool was in your work.
 
@@ -64,14 +64,14 @@ The way it handles state was its other big strength. The power button doesn't ne
 However, it has weaknesses, and most of them are on the desktop side:
 
 - Almost all of the docs and examples online are for Android, so when I needed something desktop-only there was a lot less to go on.
-- Small things that desktop users expect aren't there by default. For example, a clickable item doesn't show the hand cursor when you hover over it, so I wrote my own version of `clickable` that does.
+- Small things that desktop users expect aren't there by default. For example, a clickable item doesn't show the hand cursor when you hover over it, so I wrote my own version of clickable that does.
 - The Gradle setup is heavy. There are a lot of plugins and versions that all have to line up, and when the build breaks it can be hard to tell why, which I talk about on the Infrastructure page.
 
 ## Identify one sticking point to using this technology that your team should know about, and how you resolved it.
 
 Compose Multiplatform shares the user interface, but it doesn't share everything the user interface needs. Things like opening a file picker, scanning a QR code with the camera, opening Android's VPN settings, or drawing the desktop window's title bar only exist on one platform, and you can't call them from the shared code. So how do you use them without splitting the screens back into two versions? The easy way out is to put "if Android" checks all over the screens, but then you don't really have one user interface anymore.
 
-What I did instead was put everything the screens need from the platform into one class called `PlatformActions`. Each app fills it in when it starts and hands it down to every screen, which is the `LocalPlatform provides ...` line in both samples above. If a platform doesn't have something, that action is just `null`, and the button for it doesn't show up.
+What I did instead was put everything the screens need from the platform into one class called PlatformActions. Each app fills it in when it starts and hands it down to every screen, which is the LocalPlatform provides ... line in both samples above. If a platform doesn't have something, that action is just null, and the button for it doesn't show up.
 
 ```kotlin
 class PlatformActions(
@@ -85,7 +85,7 @@ class PlatformActions(
 )
 ```
 
-This means that the "Scan QR code" button only appears on Android, and the screens themselves never check which platform they are on. For the team, the rule is that if only one platform can do something, it goes in `PlatformActions` and not in a screen.
+This means that the "Scan QR code" button only appears on Android, and the screens themselves never check which platform they are on. For the team, the rule is that if only one platform can do something, it goes in PlatformActions and not in a screen.
 
 ---
 
