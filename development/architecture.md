@@ -18,13 +18,13 @@ Required
 
 ## Sample
 
-My sample is the frontend: [`sqrl-shared/`](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared) (the screens, view model and models that both apps share) and [`sqrl-app/`](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-app) (the desktop app around them). The layers are written up in [`ARCHITECTURE.md`, lines 152-158](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/ARCHITECTURE.md#L152-L158).
+My sample is the frontend, which is the `sqrl-shared` folder (the screens, view model and models that both apps share) and the `sqrl-app` folder (the desktop app around them) in [our repo](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7).
 
-The whole system, from the repo's own diagram ([`system.svg`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/diagrams/system.svg)):
+This is the whole system, from our repo's diagrams:
 
 ![System overview: client, auth server, gateways]({{ '/assets/images/diagram-system.svg' | relative_url }})
 
-And the app's modules ([`modules-app.svg`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/diagrams/modules-app.svg)):
+And these are the app's modules:
 
 ![The app's modules]({{ '/assets/images/diagram-modules-app.svg' | relative_url }})
 

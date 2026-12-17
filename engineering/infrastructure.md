@@ -28,7 +28,7 @@ Required
 | AWS EC2 | The server our sign-in server and gateway run on |
 | JaCoCo | Measuring the app's test coverage (for this portfolio) |
 
-The [CI workflows](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/.github/workflows) are `sqrl-app-ci.yml`, `sqrl-android-ci.yml`, `sqrl-core-ci.yml` (which also does the nightly fuzzing), `database-schema.yml`, and `release.yml`.
+The five CI workflows are `sqrl-app-ci.yml`, `sqrl-android-ci.yml`, `sqrl-core-ci.yml` (which also does the nightly fuzzing), `database-schema.yml`, and `release.yml`.
 
 ## What development tools did you use throughout the process to help write code and automate the build/deployment process?
 

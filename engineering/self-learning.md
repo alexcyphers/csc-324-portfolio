@@ -22,7 +22,7 @@ Tech tutorial: Compose Multiplatform
 
 The main idea my tutorial is built around is that you write the screens once, and each platform just gives them somewhere to draw. This is what that looks like in our app. The whole user interface is one function, `SqrlApp`, and both the desktop app and the Android app call it.
 
-Desktop ([`Main.kt` lines 131-133](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-app/src/main/kotlin/moe/sqrl/app/Main.kt#L131-L133)):
+Desktop (`Main.kt`):
 
 ```kotlin
 CompositionLocalProvider(LocalPlatform provides platform) {
@@ -30,7 +30,7 @@ CompositionLocalProvider(LocalPlatform provides platform) {
 }
 ```
 
-Android ([`MainActivity.kt` lines 82-89](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-android/app/src/main/kotlin/moe/sqrl/android/MainActivity.kt#L82-L89)):
+Android (`MainActivity.kt`):
 
 ```kotlin
 setContent {
@@ -64,14 +64,14 @@ The way it handles state was its other big strength. The power button doesn't ne
 However, it has weaknesses, and most of them are on the desktop side:
 
 - Almost all of the docs and examples online are for Android, so when I needed something desktop-only there was a lot less to go on.
-- Small things that desktop users expect aren't there by default. For example, a clickable item doesn't show the hand cursor when you hover over it, so I wrote my own version of `clickable` that does ([`Screen.kt` lines 46-54](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/screen/Screen.kt#L46-L54)).
-- The Gradle setup is heavy. There are a lot of plugins and versions that all have to line up, and when the build breaks it can be hard to tell why (see [Infrastructure]({{ '/engineering/infrastructure/' | relative_url }})).
+- Small things that desktop users expect aren't there by default. For example, a clickable item doesn't show the hand cursor when you hover over it, so I wrote my own version of `clickable` that does.
+- The Gradle setup is heavy. There are a lot of plugins and versions that all have to line up, and when the build breaks it can be hard to tell why, which I talk about on the Infrastructure page.
 
 ## Identify one sticking point to using this technology that your team should know about, and how you resolved it.
 
 Compose Multiplatform shares the user interface, but it doesn't share everything the user interface needs. Things like opening a file picker, scanning a QR code with the camera, opening Android's VPN settings, or drawing the desktop window's title bar only exist on one platform, and you can't call them from the shared code. So how do you use them without splitting the screens back into two versions? The easy way out is to put "if Android" checks all over the screens, but then you don't really have one user interface anymore.
 
-What I did instead was put everything the screens need from the platform into one class, [`PlatformActions`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/Platform.kt#L22-L54). Each app fills it in when it starts and hands it down to every screen, which is the `LocalPlatform provides ...` line in both samples above. If a platform doesn't have something, that action is just `null`, and the button for it doesn't show up.
+What I did instead was put everything the screens need from the platform into one class called `PlatformActions`. Each app fills it in when it starts and hands it down to every screen, which is the `LocalPlatform provides ...` line in both samples above. If a platform doesn't have something, that action is just `null`, and the button for it doesn't show up.
 
 ```kotlin
 class PlatformActions(

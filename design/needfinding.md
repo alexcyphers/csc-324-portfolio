@@ -18,8 +18,10 @@ Required
 
 ## Artifacts
 
-- [Interview guide](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/interviews/interview.md): the six questions we all used
-- Interview transcripts: [SJ](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/interviews/SJInterview.txt) (mine), [JB](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/interviews/JB%20interview.txt), [MWP](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/interviews/MWP%20interview.txt)
+- The interview guide, which has the six questions we all used
+- The three interview transcripts: SJ (mine), JB, and MWP
+
+These are all in the [interviews folder](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/interviews) of our repo.
 
 ```text
 1. How's downloading a VPN

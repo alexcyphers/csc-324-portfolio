@@ -18,7 +18,7 @@ Required
 
 ## Artifacts
 
-- The interactive prototype people tested on (see [Prototyping]({{ '/design/prototyping/' | relative_url }}))
+- The interactive prototype people tested on (the same one from the Prototyping page)
 - A heuristic evaluation using [Nielsen's 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
 
 We scored each heuristic from 0 to 4, where 0 is no problem, 1 is cosmetic, 2 is minor, 3 is major, and 4 is a usability catastrophe.
@@ -55,11 +55,11 @@ The big problem was heuristic 9, which got a 4, the worst score possible. If the
 ## What were the main points of future development that you took away from this activity?
 
 1. The first takeaway was to tell people when something goes wrong and what to do about it. This one score drove a lot of what I built afterward:
-   - A [warning card](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/home/HomeScreen.kt#L375-L415) shows up on the home screen while you're connected if the server drops this device's key, stops answering, or your network is gone. It says what the problem is in plain words and gives you a way out ("Copy key" or "Disconnect").
-   - A ["server hasn't answered" card](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/home/HomeScreen.kt#L295-L324) explains the two likely causes when the tunnel is up but nothing comes back.
-   - A [banner](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/SqrlApp.kt#L223-L239) shows up when the VPN service isn't running. It says why, and usually how to start it.
-   - Errors from the service get turned into normal sentences ([`VpnViewModel.kt` lines 1006-1017](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/vpn/VpnViewModel.kt#L1006-L1017)).
-   - Later the team noticed that the warning blamed the server even when the problem was your own Wi-Fi being off. Now it says "No network connection" ([DESIGN.md §9.9](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/internal/DESIGN.md#L412-L434)).
+   - A warning card shows up on the home screen while you're connected if the server drops this device's key, stops answering, or your network is gone. It says what the problem is in plain words and gives you a way out ("Copy key" or "Disconnect").
+   - A "server hasn't answered" card explains the two likely causes when the tunnel is up but nothing comes back.
+   - A banner shows up when the VPN service isn't running. It says why, and usually how to start it.
+   - Errors from the service get turned into normal sentences.
+   - Later the team noticed that the warning blamed the server even when the problem was your own Wi-Fi being off, so now it says "No network connection" instead.
 2. The second was to keep the main screen simple and give settings their own tab. That is how the app is laid out now, with one button, one server card, and everything else under Settings.
 3. The third was to add help, which we still haven't done. The closest thing is that most rows in Settings have a short line under the title explaining them, like "Needed for sqrl servers, not for your own tunnels."
 

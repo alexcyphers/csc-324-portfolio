@@ -19,9 +19,9 @@ Required
 ## Evidence
 
 - [CI workflows](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/.github/workflows): each part of the project has its own, and it only runs when that part's files change
-- [Rule before merging](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/internal/TESTING.md#L25-L28), `TESTING.md` lines 25-28: "Before a merge, run at least `make test`, `make race`, the desktop tests and the Android engine and screen tests."
-- [Learning schedule](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/schedule.md), `docs/schedule.md`: networking reading and videos for weeks 2 and 3
-- [Design log](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/docs/internal/DESIGN.md#L286-L291), `DESIGN.md` §9: every problem we found, what we did about it, and which test keeps it fixed
+- Our rule before merging, from `TESTING.md`: "Before a merge, run at least `make test`, `make race`, the desktop tests and the Android engine and screen tests."
+- A learning schedule (`docs/schedule.md`) with networking reading and videos for weeks 2 and 3
+- A design log (`DESIGN.md`, section 9) with every problem we found, what we did about it, and which test keeps it fixed
 
 | Person | Part | Language |
 |:--|:--|:--|
@@ -57,7 +57,7 @@ The biggest thing was scheduling. Our three schedules almost never lined up, whi
 
 Splitting the work by component helped because each of us could keep working on our own. However, it also pushed the hardest part, which was connecting all of the pieces, toward the end. The night before the MVP presentation we spent hours together just getting the server working.
 
-Setup problems also got in the way for me. Getting the app to build on my Windows laptop took a long time because of Microsoft Defender and some broken Gradle files (the [Infrastructure]({{ '/engineering/infrastructure/' | relative_url }}) page explains this more), and that was time I wasn't spending on the app or on reviewing anyone's code.
+Setup problems also got in the way for me. Getting the app to build on my Windows laptop took a long time because of Microsoft Defender and some broken Gradle files (the Infrastructure page explains this more), and that was time I wasn't spending on the app or on reviewing anyone's code.
 
 What helped was meeting in person as often as we could, and writing down the agreements between the parts as tests so that we didn't have to rely on remembering them.
 

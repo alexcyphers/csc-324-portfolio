@@ -23,12 +23,12 @@ Link: [Issue #9: database auth](https://github.com/grinnell-csc324-fall-2026/vpn
 ### The work I did
 {: .no_toc }
 
-Signing in has to check your account against stored data, but the sign-in server and the database were built separately by different people. Issue #9 was about connecting Jake's database to Leo's Go backend, and the three of us worked on it together. My part was the app's end of signing in. The app checks that an account ID is in the right format before it sends anything, and it turns whatever the server answers into a message that a person can understand ([`VpnViewModel.kt` lines 1006-1017](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/vpn/VpnViewModel.kt#L1006-L1017)).
+Signing in has to check your account against stored data, but the sign-in server and the database were built separately by different people. Issue #9 was about connecting Jake's database to Leo's Go backend, and the three of us worked on it together. My part was the app's end of signing in. The app checks that an account ID is in the right format before it sends anything, and it turns whatever the server answers into a message that a person can understand.
 
 ### Difficulties that required communication with my peers
 {: .no_toc }
 
-This bug touched all three of our parts at once. My app sends the account ID, Leo's Go sign-in server checks it, and Jake's database stores it. This means that none of us could fix it alone. We had to agree on what an account looks like at each step and which part does which check. For example, the app catches a badly formatted ID before it ever sends it ([`Model.kt` lines 101-111](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/core/src/main/kotlin/moe/sqrl/app/vpn/Model.kt#L101-L111)), so the server only ever sees IDs in the right format.
+This bug touched all three of our parts at once. My app sends the account ID, Leo's Go sign-in server checks it, and Jake's database stores it. This means that none of us could fix it alone. We had to agree on what an account looks like at each step and which part does which check. For example, the app catches a badly formatted ID before it ever sends it, so the server only ever sees IDs in the right format.
 
 ### Collaboration difficulties and how we resolved them
 {: .no_toc }
