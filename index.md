@@ -7,50 +7,50 @@ permalink: /
 # Competencies
 {: .fs-9 }
 
-My portfolio for CSC 324 at Grinnell, Fall 2026. Our group built sqrl, a VPN. I made the app and its UI, and I set up our server on AWS.
+This is my portfolio for CSC 324 at Grinnell in Fall 2026. Our group built sqrl, which is a VPN. I made the app and its user interface, and I also set up our server on AWS.
 {: .fs-5 .fw-300 }
 
-Each competency has its own page with its questions. Pick one below or use the menu on the left.
+Each competency has its own page that answers its questions. You can pick one below or use the menu on the left.
 
 ---
 
 ## Development
 
-**Required**
+Required
 
-- [Medium-scale abstraction]({{ '/development/abstraction/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
-- [Medium-scale architecture]({{ '/development/architecture/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
+- [Medium-scale abstraction]({{ '/development/abstraction/' | relative_url }}) (3 questions)
+- [Medium-scale architecture]({{ '/development/architecture/' | relative_url }}) (3 questions)
 
 ## Verification
 
-**Required**
+Required
 
-- [Testing strategies]({{ '/verification/testing-strategies/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
-- [Testing infrastructure]({{ '/verification/testing-infrastructure/' | relative_url }}) <span class="text-grey-dk-000 fs-2">2 questions</span>
+- [Testing strategies]({{ '/verification/testing-strategies/' | relative_url }}) (3 questions)
+- [Testing infrastructure]({{ '/verification/testing-infrastructure/' | relative_url }}) (2 questions)
 
 ## Design
 
-**Required**
+Required
 
-- [Needfinding]({{ '/design/needfinding/' | relative_url }}) <span class="text-grey-dk-000 fs-2">2 questions</span>
-- [Ideation]({{ '/design/ideation/' | relative_url }}) <span class="text-grey-dk-000 fs-2">2 questions</span>
-- [Prototyping]({{ '/design/prototyping/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
-- [Evaluation]({{ '/design/evaluation/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
+- [Needfinding]({{ '/design/needfinding/' | relative_url }}) (2 questions)
+- [Ideation]({{ '/design/ideation/' | relative_url }}) (2 questions)
+- [Prototyping]({{ '/design/prototyping/' | relative_url }}) (3 questions)
+- [Evaluation]({{ '/design/evaluation/' | relative_url }}) (3 questions)
 
-**Advanced**
+Advanced
 
-- [User interface design]({{ '/design/ui-design/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
+- [User interface design]({{ '/design/ui-design/' | relative_url }}) (3 questions)
 
 ## Engineering
 
-**Required**
+Required
 
-- [Infrastructure]({{ '/engineering/infrastructure/' | relative_url }}) <span class="text-grey-dk-000 fs-2">2 questions</span>
-- [Self-learning]({{ '/engineering/self-learning/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
-- [Process]({{ '/engineering/process/' | relative_url }}) <span class="text-grey-dk-000 fs-2">3 questions</span>
-- [Collaboration]({{ '/engineering/collaboration/' | relative_url }}) <span class="text-grey-dk-000 fs-2">4 instances</span>
+- [Infrastructure]({{ '/engineering/infrastructure/' | relative_url }}) (2 questions)
+- [Self-learning]({{ '/engineering/self-learning/' | relative_url }}) (3 questions)
+- [Process]({{ '/engineering/process/' | relative_url }}) (3 questions)
+- [Collaboration]({{ '/engineering/collaboration/' | relative_url }}) (4 instances)
 
 ---
 
-All the code links go to one commit of our repo, [`04038b4`](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7), so the line numbers stay right even after `main` changes. The repo is private, so you need access to open them.
+All of the code links go to one commit of our repo, [`04038b4`](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7), so that the line numbers stay correct even after `main` changes. The repo is private, so you need access to open them.
 {: .fs-3 }

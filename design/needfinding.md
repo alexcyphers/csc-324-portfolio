@@ -44,10 +44,10 @@ The main thing we were going for was figuring out how to make a VPN as simple as
 
 ## What did you learn about users' needs from this process that you did not know beforehand?
 
-- **Gaming.** The student I interviewed used a VPN in South Korea two or three times a week to get to research material that was blocked there. When I asked what else they'd want, they said a lot of Korean gamers use VPNs to play on American servers, and they complain about lag. A VPN that didn't add lag would be pretty popular. None of us had thought about gaming before that. It's a big reason we cared about speed but it got backlogged because of the technical difficulty in making a VPN.
-- **Paying is a dealbreaker.** My interviewee said they were very repulsed by the idea of downloading a VPN because they all make you pay money. They liked ExpressVPN because it was fast and easy, and his only complaint was the price. Another person hit a paywall on Proton VPN and found it confusing to use.
-- **VPNs getting blocked.** One person kept turning his VPN off because streaming sites block known VPN servers. That's a big part of why running our own server ended up at the center of the project.
-- **Most people only kind of know what a VPN does.** People usually said something along the lines of it makes it seem like your computer's in a different location. So the app can't expect people to understand WireGuard or keys just to get started.
+- The student I interviewed used a VPN in South Korea two or three times a week to get to research material that was blocked there. When I asked what else they'd want, they said a lot of Korean gamers use VPNs to play on American servers, and they complain about lag. A VPN that didn't add lag would be pretty popular. None of us had thought about gaming before that. It's a big reason we cared about speed but it got backlogged because of the technical difficulty in making a VPN.
+- My interviewee said they were very repulsed by the idea of downloading a VPN because they all make you pay money. They liked ExpressVPN because it was fast and easy, and his only complaint was the price. Another person hit a paywall on Proton VPN and found it confusing to use.
+- One person kept turning his VPN off because streaming sites block known VPN servers. That's a big part of why running our own server ended up at the center of the project.
+- People usually said something along the lines of it makes it seem like your computer's in a different location. So the app can't expect people to understand WireGuard or keys just to get started.
 
 
 ---

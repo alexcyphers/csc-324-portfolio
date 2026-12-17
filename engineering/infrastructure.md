@@ -32,21 +32,19 @@ The [CI workflows](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b4
 
 ## What development tools did you use throughout the process to help write code and automate the build/deployment process?
 
-I wrote the app in Kotlin in Android Studio and built it with Gradle. Gradle also packages the desktop app as a `.deb` and an AppImage, so one command gets you something you can install. The UI is Compose Multiplatform, which is why the desktop and Android apps can share all their screens.
+I wrote the app in Kotlin in Android Studio and built it with Gradle. Gradle also packages the desktop app as a `.deb` and an AppImage, which means one command gets you something you can install. The user interface is built with Compose Multiplatform, and that is why the desktop and Android apps can share all of their screens.
 
 GitHub Actions runs the app's tests on every push and pull request. One step in the app's build pulls in the Go side's shared test files first, so if a change on either side breaks the other, it fails in the same pull request. Pushing a version tag makes `release.yml` build everything and test-install the daemon package.
 
-For the server, I set up an EC2 instance on AWS, opened the ports the gateway needs, copied Leo's programs over, and ran them as services. That part is still manual. The release workflow builds the server package but doesn't deploy it anywhere.
+For the server, I set up an EC2 instance on AWS, opened the ports the gateway needs, copied Leo's programs over, and ran them as services. That part is still manual. The release workflow builds the server package, but it doesn't deploy it anywhere.
 
 ## What is one specific problem you encountered while writing code, and how did your tools help or hinder your ability to address it?
 
-The worst problem I had wasn't a bug in the code. It was getting the app to build and run on my laptop in the first place.
+The worst problem I had wasn't a bug in the code. It was getting the app to build and run on my laptop in the first place. I'm on Windows, and Microsoft Defender kept getting in the way of Gradle. Defender scans files as they are written, and Gradle writes a lot of files every time it builds. Because of this, builds got really slow and then started failing, and on top of that some of the Gradle files got messed up. Once that happened, even builds that should have worked kept failing, because Gradle kept reusing the broken files. It took me a long time to fix.
 
-I'm on Windows, and Microsoft Defender kept getting in the way of Gradle. Defender scans files as they're written, and Gradle writes a lot of files every time it builds. Builds got really slow and then started failing, and on top of that some of the Gradle files got messed up. Once that happened, even builds that should have worked kept failing, because Gradle kept reusing the broken files. It took me a long time to fix.
+The tools mostly made it harder. All of the errors came from Gradle, so for a while I thought something was wrong with our build setup, and nothing ever mentioned Defender. Also, Gradle's cache, which is normally what makes it fast, is the same thing that kept the broken files around between builds. In other words, the feature that is supposed to save time is what made the problem last.
 
-The tools mostly made it harder. The errors all came from Gradle, so for a while I thought something was wrong with our build setup, and nothing ever mentioned Defender. Gradle's cache, which is normally what makes it fast, is also what kept the broken files around between builds.
-
-What finally fixed it was adding the project folder and Gradle's folder to Defender's exclusions, then clearing out the broken Gradle files so it would download and rebuild everything fresh. After that, `./gradlew test` was a quick way to make sure everything really worked again, since it builds the app and runs every test in one go.
+What finally fixed it was adding the project folder and Gradle's folder to Defender's exclusions, and then clearing out the broken Gradle files so that it would download and rebuild everything fresh. After that, `./gradlew test` was a quick way to make sure everything really worked again, since it builds the app and runs every test in one go.
 
 ---
 
