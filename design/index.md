@@ -7,5 +7,4 @@ permalink: /design/
 
 # Design
 
-{: .todo }
-Optional: one or two sentences introducing this section.
+From the interviews to the screens I built: what people told us, the personas and features that came out of it, the prototype, the evaluation, and the final UI.

@@ -18,27 +18,53 @@ Required
 
 ## Sample
 
-**Location:** [`path/to/component`](https://github.com/YOUR-ORG/YOUR-PROJECT/tree/main/path/to/component)
+My sample is the frontend: [`sqrl-shared/`](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared) (the screens, view model and models both apps share) and [`sqrl-app/`](https://github.com/grinnell-csc324-fall-2026/vpn/tree/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-app) (the desktop app around them). The layers are written up in [`ARCHITECTURE.md`, lines 152-158](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/ARCHITECTURE.md#L152-L158).
 
-{: .todo }
-Add an architecture diagram or a code snippet, e.g. `![architecture diagram](../../assets/images/architecture.png)`
+The whole system, from the repo's own diagram ([`system.svg`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/diagrams/system.svg)):
+
+![System overview: client, auth server, gateways]({{ '/assets/images/diagram-system.svg' | relative_url }})
+
+And the app's modules ([`modules-app.svg`](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-core/docs/diagrams/modules-app.svg)):
+
+![The app's modules]({{ '/assets/images/diagram-modules-app.svg' | relative_url }})
 
 ## My contributions
 
-{: .todo }
-Say which parts of this component's design and code you built and which parts teammates or generative AI built. If you used generative AI here, say when and how.
+I designed and built the frontend: the screens, `VpnViewModel`, the `VpnBackend` interface, and the desktop app shell. I also set up the AWS server that the sign-in server and gateway run on. Leo wrote the Go side (daemon, sign-in server, and gateway) and Jake designed the SQLite database. The two diagrams are the team's, from the repo.
 
 ## What architectural pattern does your program employ?
 
-{: .todo }
-Answer in 2–3 sentences.
+At the top level it's client-server. The client on your computer talks to a sign-in server, which handles accounts and the list of servers, and to gateway servers, which are the actual VPN. Once you're connected your traffic goes straight to the gateway over WireGuard, so the sign-in server isn't in the middle of anything and can even go down without dropping you. Jake's SQLite database is meant to be the data layer behind the sign-in server.
+
+Inside the client there's a second split. A small daemon runs as root and owns the tunnel, and the app runs as a normal user and just sends it commands. On Linux you need root to change routes and network interfaces, but I didn't want the whole app running as root, since then any bug in the UI could mess with your network settings. So the root part stays small and the app doesn't need any special permissions.
+
+The app itself is MVVM. The Compose screens read state from a view model and call its functions, the view model talks to the `VpnBackend` interface, and only the backend knows anything about the socket.
 
 ## What components result from this pattern in your program?
 
-{: .todo }
-Answer in 2–3 sentences.
+On my side there are four layers:
 
-## What technologies and/or libraries make up each of the components?
+- **Screens** (home, server picker, settings, dialogs). They only draw the state and pass clicks along.
+- **`VpnViewModel`**. It holds all the UI state and decides what to do.
+- **`VpnBackend`**. The line between the UI and whatever is actually running the VPN.
+- **The IPC client**. It speaks the daemon's protocol over the socket.
 
-{: .todo }
-Answer in 2–3 sentences.
+Behind that are Leo's parts: `sqrl-daemon` on the user's computer, and `sqrl-auth` and `sqrl-gateway`, which run on the EC2 server I set up. The Android app is a second shell around the same screens and view model, with the daemon's logic built in.
+
+## What technologies and/or libraries make up each component?
+
+| Component | Technologies |
+|:---|:---|
+| Screens | Kotlin 2.4, Compose Multiplatform 1.12 (desktop), Jetpack Compose (Android), Material 3 |
+| View model | Kotlin, kotlinx-coroutines, Compose state (`mutableStateOf`) |
+| IPC client | kotlinx-serialization, JSON lines over a Unix socket |
+| Daemon, sign-in server, gateway | Go, WireGuard, nftables, systemd |
+| Database | SQLite (Jake's) |
+| Server | AWS EC2, security groups, Let's Encrypt certificates |
+| Build and CI | Gradle 8.14, GitHub Actions |
+
+The app talks to the daemon in JSON lines over the Unix socket. The daemon talks to the servers over HTTPS (TLS 1.3 only), and the traffic itself is WireGuard over UDP port 51820.
+
+---
+
+[← Previous: Medium-scale abstraction]({{ '/development/abstraction/' | relative_url }}) &nbsp;·&nbsp; 2 of 13 &nbsp;·&nbsp; [Next: Testing strategies →]({{ '/verification/testing-strategies/' | relative_url }})

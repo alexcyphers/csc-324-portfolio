@@ -7,5 +7,4 @@ permalink: /engineering/
 
 # Engineering
 
-{: .todo }
-Optional: one or two sentences introducing this section.
+The tools I used, learning Compose Multiplatform, how the three of us split up the work, and four times we had to work something out together.

@@ -1,11 +1,11 @@
 # ---------------------------------------------------------------
-# Site settings — edit these values
+# Site settings
 # ---------------------------------------------------------------
-title: My Development Portfolio
-description: Samples of my work demonstrating the course's development competencies.
+title: "Alex Cyphers: CSC 324 Portfolio"
+description: Samples of my work on the sqrl VPN project, organized by the course's development competencies.
 
-# If your repo is named <username>.github.io, leave baseurl empty ("").
-# Otherwise set it to "/<repo-name>", e.g. "/portfolio".
+# The repo is alexcyphers/csc-324-portfolio, so the site lives at
+# https://alexcyphers.github.io/csc-324-portfolio/
 baseurl: "/csc-324-portfolio"
 url: "https://alexcyphers.github.io"
 
@@ -16,28 +16,21 @@ remote_theme: just-the-docs/just-the-docs@v0.10.0
 plugins:
   - jekyll-remote-theme
 
-color_scheme: light   # change to "dark" if you prefer
+color_scheme: dark
 search_enabled: true
 heading_anchors: true
 
 aux_links:
-  "Group project on GitHub":
+  "sqrl VPN on GitHub":
     - "https://github.com/grinnell-csc324-fall-2026/vpn"
 aux_links_new_tab: true
 
 back_to_top: true
 back_to_top_text: "Back to top"
 
-footer_content: "Portfolio built with Jekyll and Just the Docs."
+footer_content: "Alex Cyphers, Grinnell College, CSC 324 (Fall 2026). Built with Jekyll and Just the Docs."
 
-# "To do" boxes used as placeholders on every page.
-# Use them like this (the {: .todo } line goes directly above the paragraph):
-#   {: .todo }
-#   Write your answer here.
 callouts:
-  todo:
-    title: To do
-    color: yellow
   note:
     title: Note
     color: blue

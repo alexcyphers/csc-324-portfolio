@@ -7,5 +7,4 @@ permalink: /development/
 
 # Development
 
-{: .todo }
-Optional: one or two sentences introducing this section.
+How the app is put together: the interface that lets one UI run on desktop, on Android and in tests, and the layers around it.

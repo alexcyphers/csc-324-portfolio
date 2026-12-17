@@ -7,5 +7,4 @@ permalink: /verification/
 
 # Verification
 
-{: .todo }
-Optional: one or two sentences introducing this section.
+How the app is tested, what the tests cover and what they don't, and how they run on every pull request.
