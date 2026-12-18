@@ -18,6 +18,8 @@ Advanced
 
 ## Sample
 
+sqrl-shared/ui/src/test/kotlin/moe/sqrl/app/ui/AppUiTest.kt, [lines 98-122](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/test/kotlin/moe/sqrl/app/ui/AppUiTest.kt#L98-L122)
+
 ```kotlin
 @Test
 fun signInThenConnect() {
@@ -29,7 +31,6 @@ fun signInThenConnect() {
     rule.waitUntil(5_000) { vm.signInOpen }
     rule.onNodeWithTag("signin").assertIsDisplayed()
 
-    // Wrong shape is caught locally.
     rule.onNodeWithTag("account-id").performTextInput("too-short")
     rule.onNodeWithTag("signin-submit").performClick()
     rule.onNodeWithTag("signin-error", useUnmergedTree = true).assertIsDisplayed()

@@ -18,7 +18,9 @@ Required
 
 ## Sample
 
-The main file for this is the app's CI workflow, [sqrl-app-ci.yml](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/.github/workflows/sqrl-app-ci.yml#L10-L56). The other two parts are the app's Gradle build file and ContractTest.kt.
+The main file for this is the app's CI workflow, sqrl-app-ci.yml. The other two parts are the app's Gradle build file and ContractTest.kt.
+
+.github/workflows/sqrl-app-ci.yml, [lines 10-59](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/.github/workflows/sqrl-app-ci.yml#L10-L59)
 
 ```yaml
 on:
@@ -27,19 +29,21 @@ on:
     paths:
       - "sqrl-app/**"
       - "sqrl-shared/**"
-      - "sqrl-core/ipc/contract/**"          # the daemon's protocol
-      - "sqrl-core/client/wgconf/testdata/**" # the shared config tests
+      - "sqrl-core/ipc/contract/**"
+      - "sqrl-core/client/wgconf/testdata/**"
+      ...
   pull_request:
     paths: [ ...the same... ]
-
+...
 jobs:
   test:
     runs-on: ubuntu-latest
+    ...
     steps:
-      - uses: actions/setup-java@v6   # Temurin 21
+      ...
+      - uses: actions/setup-java@v6
+      ...
       - uses: gradle/actions/setup-gradle@v6
-      # Includes ContractTest: every Kotlin IPC type and sample message
-      # against sqrl-core's ipc/contract/ipc-contract.json.
       - name: Tests
         run: ./gradlew test
       - name: Upload test report
@@ -48,11 +52,14 @@ jobs:
 
 The Gradle build reads the Go side's test files straight from where they live, so there aren't any copies that can get out of date:
 
+sqrl-app/build.gradle.kts, [lines 62-67](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-app/build.gradle.kts#L62-L67)
+
 ```kotlin
-// sqrl-core's test vectors, read where sqrl-core writes them
 val coreVectors by tasks.registering(Sync::class) {
+    val core = rootDir.resolve("../sqrl-core")
     from(core.resolve("ipc/contract/ipc-contract.json"))
     from(core.resolve("client/wgconf/testdata/vectors.json")) { rename { "wgconf-vectors.json" } }
+    into(layout.buildDirectory.dir("core-vectors"))
 }
 ```
 

@@ -18,21 +18,23 @@ Required
 
 ## Sample
 
+sqrl-shared/core/src/main/kotlin/moe/sqrl/app/vpn/VpnBackend.kt, [lines 31-60](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/core/src/main/kotlin/moe/sqrl/app/vpn/VpnBackend.kt#L31-L60)
+
 ```kotlin
 interface VpnBackend {
     val link: StateFlow<DaemonLink>
 
-    /** Starts maintaining the connection to the daemon in [scope]. */
     fun start(scope: CoroutineScope)
 
     suspend fun status(): State
-
+    ...
     suspend fun login(accountId: String): LoginResult
     suspend fun logout(): State
     suspend fun servers(): List<ApiServer>
-
+    ...
     suspend fun connect(params: ConnectParams): State
     suspend fun disconnect(): State
+    ...
 }
 ```
 

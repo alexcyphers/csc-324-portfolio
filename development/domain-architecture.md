@@ -20,23 +20,28 @@ Advanced
 
 Desktop: the app talks to the root daemon.
 
+sqrl-app/src/main/kotlin/moe/sqrl/app/Main.kt, [line 87](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-app/src/main/kotlin/moe/sqrl/app/Main.kt#L87)
+
 ```kotlin
-val vpn = VpnViewModel(
-    DaemonBackend(Path.of(socket)),
-    LocalStore(),
-    scope
-)
+val vpn = VpnViewModel(DaemonBackend(Path.of(socket)), LocalStore(), scope)
 ```
 
 Android: the daemon's logic runs inside the app.
+
+sqrl-android/app/src/main/kotlin/moe/sqrl/android/SqrlApplication.kt, [lines 37-48](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-android/app/src/main/kotlin/moe/sqrl/android/SqrlApplication.kt#L37-L48)
 
 ```kotlin
 engine = SqrlEngine(
     stateDir = files.resolve("engine"),
     driver = GoTunnelDriver(this),
-    // ...
+    outside = UrlConnectionWeb(nets.outside, resolve = nets::resolveAllOutside),
+    inside = UrlConnectionWeb(nets.inside),
+    resolve = nets::resolve,
+    excludedApps = { vpn.settings.excludedApps },
+    defaultAuthUrl = BuildConfig.DEFAULT_AUTH_URL,
+    defaultAuthKey = BuildConfig.DEFAULT_AUTH_KEY,
+    log = { Log.i("sqrl", it) },
 )
-
 vpn = VpnViewModel(engine, store, scope)
 ```
 

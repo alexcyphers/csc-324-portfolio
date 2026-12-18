@@ -17,23 +17,16 @@ Required for an A
 
 ## Sample
 
+sqrl-app/src/test/kotlin/moe/sqrl/app/ipc/ContractTest.kt, [lines 47-52](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-app/src/test/kotlin/moe/sqrl/app/ipc/ContractTest.kt#L47-L52)
+
 ```kotlin
-/**
- * Checks this app against the daemon's IPC contract, which is generated
- * from the daemon's Go types (sqrl-core ipc/contract/ipc-contract.json, which
- * the build puts on the test classpath as it is).
- *
- * Any drift, on either side, fails here: a command, error code, state or
- * field one side has and the other lacks, a field Kotlin requires that the
- * daemon may leave out, or a sample message the app can't send or read.
- */
 class ContractTest {
     private val contract: JsonObject = run {
         val text = ContractTest::class.java.getResource("/ipc-contract.json")?.readText()
             ?: fail("ipc-contract.json missing from the test classpath (the coreVectors task copies it from ../sqrl-core)")
-
         Json.parseToJsonElement(text).jsonObject
     }
+    ...
 }
 ```
 

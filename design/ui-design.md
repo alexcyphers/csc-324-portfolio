@@ -30,6 +30,8 @@ These are the same screens at phone size, the way the Android app lays them out:
 |:--:|:--:|
 | ![Home screen at phone size]({{ '/assets/images/phone-home.png' | relative_url }}){: width="220" } | ![Settings at phone size]({{ '/assets/images/phone-ports.png' | relative_url }}){: width="220" } |
 
+sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/home/PowerButton.kt, [lines 52-69](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/home/PowerButton.kt#L52-L69)
+
 ```kotlin
 val label = when (status) {
     ConnectionStatus.Disconnected -> "Connect"

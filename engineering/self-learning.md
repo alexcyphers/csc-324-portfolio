@@ -22,7 +22,7 @@ Tech tutorial: Compose Multiplatform
 
 The main idea my tutorial is built around is that you write the screens once, and each platform just gives them somewhere to draw. This is what that looks like in our app. The whole user interface is one function, SqrlApp, and both the desktop app and the Android app call it.
 
-Desktop (Main.kt):
+Desktop (sqrl-app/src/main/kotlin/moe/sqrl/app/Main.kt, [lines 131-133](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-app/src/main/kotlin/moe/sqrl/app/Main.kt#L131-L133)):
 
 ```kotlin
 CompositionLocalProvider(LocalPlatform provides platform) {
@@ -30,7 +30,7 @@ CompositionLocalProvider(LocalPlatform provides platform) {
 }
 ```
 
-Android (MainActivity.kt):
+Android (sqrl-android/app/src/main/kotlin/moe/sqrl/android/MainActivity.kt, [lines 82-89](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-android/app/src/main/kotlin/moe/sqrl/android/MainActivity.kt#L82-L89)):
 
 ```kotlin
 setContent {
@@ -73,15 +73,15 @@ Compose Multiplatform shares the user interface, but it doesn't share everything
 
 What I did instead was put everything the screens need from the platform into one class called PlatformActions. Each app fills it in when it starts and hands it down to every screen, which is the LocalPlatform provides ... line in both samples above. If a platform doesn't have something, that action is just null, and the button for it doesn't show up.
 
+sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/Platform.kt, [lines 27-52](https://github.com/grinnell-csc324-fall-2026/vpn/blob/04038b432b4d9eea11dd5a3584ae52340bbab7e7/sqrl-shared/ui/src/main/kotlin/moe/sqrl/app/ui/Platform.kt#L27-L52)
+
 ```kotlin
 class PlatformActions(
-    /** Asks for a WireGuard config file and imports it. */
+    ...
     val importFile: () -> Unit = {},
-    /** Opens the camera to scan a QR code: a WireGuard config or a sqrl invite. */
     val scanQr: (() -> Unit)? = null,
-    /** The system's VPN settings (Android's Always-on VPN, its kill switch); null: the platform's kill switch isn't available. */
     val openVpnSettings: (() -> Unit)? = null,
-    // ...
+    ...
 )
 ```
 
