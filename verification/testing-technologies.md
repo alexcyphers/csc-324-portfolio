@@ -49,7 +49,7 @@ fun signInThenConnect() {
 
 ## My contributions
 
-I worked on the testing setup and looked at how the app handles the different things a user might do. The tests run against a fake backend that pretends to be the VPN, so we can test the UI without actually connecting to a VPN server.
+I worked on the testing setup for the frontend and looked at how the app handles the different things a user might do. The tests run against a fake backend that pretends to be the VPN, so we can test the UI without actually connecting to a VPN server.
 
 ## What advanced testing tool or technology did you employ in your code?
 
