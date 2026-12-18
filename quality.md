@@ -47,4 +47,4 @@ I think the project needs more testing against the real VPN daemon, since right 
 
 ---
 
-[← Previous: Collaboration]({{ '/engineering/collaboration/' | relative_url }}) &nbsp;·&nbsp; 18 of 18 &nbsp;·&nbsp; [Back to the competency list]({{ '/' | relative_url }})
+[← Previous: Collaboration]({{ '/engineering/collaboration/' | relative_url }}) &nbsp;·&nbsp; 16 of 16 &nbsp;·&nbsp; [Back to the competency list]({{ '/' | relative_url }})

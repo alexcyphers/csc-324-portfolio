@@ -54,4 +54,4 @@ It means we can support different platforms without rewriting the whole app for 
 
 ---
 
-1 of 18 &nbsp;·&nbsp; [Next: Medium-scale architecture →]({{ '/development/architecture/' | relative_url }})
+1 of 16 &nbsp;·&nbsp; [Next: Medium-scale architecture →]({{ '/development/architecture/' | relative_url }})

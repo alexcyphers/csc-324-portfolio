@@ -68,4 +68,4 @@ I'd use these again in any Android or Kotlin project, especially an app with a l
 
 ---
 
-[← Previous: Testing infrastructure]({{ '/verification/testing-infrastructure/' | relative_url }}) &nbsp;·&nbsp; 7 of 18 &nbsp;·&nbsp; [Next: Needfinding →]({{ '/design/needfinding/' | relative_url }})
+[← Previous: Testing infrastructure]({{ '/verification/testing-infrastructure/' | relative_url }}) &nbsp;·&nbsp; 6 of 16 &nbsp;·&nbsp; [Next: Needfinding →]({{ '/design/needfinding/' | relative_url }})

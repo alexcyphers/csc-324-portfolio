@@ -24,7 +24,6 @@ Required
 Advanced
 
 - [Domain-specific architecture]({{ '/development/domain-architecture/' | relative_url }}) (3 questions)
-- [Security]({{ '/development/security/' | relative_url }}) (3 questions)
 
 ## Verification
 
@@ -49,7 +48,6 @@ Required
 Advanced
 
 - [User interface design]({{ '/design/ui-design/' | relative_url }}) (3 questions)
-- [Accessible design]({{ '/design/accessible-design/' | relative_url }}) (2 questions)
 
 ## Engineering
 

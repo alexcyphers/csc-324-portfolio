@@ -53,4 +53,4 @@ Port forwarding and the kill switch came from the torrent user persona. We thoug
 
 ---
 
-[← Previous: Needfinding]({{ '/design/needfinding/' | relative_url }}) &nbsp;·&nbsp; 9 of 18 &nbsp;·&nbsp; [Next: Prototyping →]({{ '/design/prototyping/' | relative_url }})
+[← Previous: Needfinding]({{ '/design/needfinding/' | relative_url }}) &nbsp;·&nbsp; 8 of 16 &nbsp;·&nbsp; [Next: Prototyping →]({{ '/design/prototyping/' | relative_url }})

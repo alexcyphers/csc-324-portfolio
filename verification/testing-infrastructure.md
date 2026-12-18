@@ -74,4 +74,4 @@ Instead, the app's tests run against FakeBackend, which is a fake daemon that an
 
 ---
 
-[← Previous: Testing strategies]({{ '/verification/testing-strategies/' | relative_url }}) &nbsp;·&nbsp; 6 of 18 &nbsp;·&nbsp; [Next: Testing technologies →]({{ '/verification/testing-technologies/' | relative_url }})
+[← Previous: Testing strategies]({{ '/verification/testing-strategies/' | relative_url }}) &nbsp;·&nbsp; 5 of 16 &nbsp;·&nbsp; [Next: Testing technologies →]({{ '/verification/testing-technologies/' | relative_url }})

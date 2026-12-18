@@ -98,4 +98,4 @@ Before we fixed it, it was hard to tell whether a bug came from new code or old 
 
 ---
 
-[← Previous: Process]({{ '/engineering/process/' | relative_url }}) &nbsp;·&nbsp; 17 of 18 &nbsp;·&nbsp; [Next: Quality →]({{ '/quality/' | relative_url }})
+[← Previous: Process]({{ '/engineering/process/' | relative_url }}) &nbsp;·&nbsp; 15 of 16 &nbsp;·&nbsp; [Next: Quality →]({{ '/quality/' | relative_url }})

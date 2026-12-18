@@ -58,4 +58,4 @@ Both versions share one VpnViewModel, but each platform gets its own backend. Th
 
 ---
 
-[← Previous: Medium-scale architecture]({{ '/development/architecture/' | relative_url }}) &nbsp;·&nbsp; 3 of 18 &nbsp;·&nbsp; [Next: Security →]({{ '/development/security/' | relative_url }})
+[← Previous: Medium-scale architecture]({{ '/development/architecture/' | relative_url }}) &nbsp;·&nbsp; 3 of 16 &nbsp;·&nbsp; [Next: Testing strategies →]({{ '/verification/testing-strategies/' | relative_url }})

@@ -63,4 +63,4 @@ What helped was meeting in person as often as we could, and writing down the agr
 
 ---
 
-[← Previous: Self-learning]({{ '/engineering/self-learning/' | relative_url }}) &nbsp;·&nbsp; 16 of 18 &nbsp;·&nbsp; [Next: Collaboration →]({{ '/engineering/collaboration/' | relative_url }})
+[← Previous: Self-learning]({{ '/engineering/self-learning/' | relative_url }}) &nbsp;·&nbsp; 14 of 16 &nbsp;·&nbsp; [Next: Collaboration →]({{ '/engineering/collaboration/' | relative_url }})
