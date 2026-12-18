@@ -52,4 +52,4 @@ The main thing we were going for was figuring out how to make a VPN as simple as
 
 ---
 
-[← Previous: Testing infrastructure]({{ '/verification/testing-infrastructure/' | relative_url }}) &nbsp;·&nbsp; 5 of 13 &nbsp;·&nbsp; [Next: Ideation →]({{ '/design/ideation/' | relative_url }})
+[← Previous: Testing technologies]({{ '/verification/testing-technologies/' | relative_url }}) &nbsp;·&nbsp; 8 of 18 &nbsp;·&nbsp; [Next: Ideation →]({{ '/design/ideation/' | relative_url }})

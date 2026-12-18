@@ -50,4 +50,4 @@ Then Jake had people try a few simple tasks on the interactive version, which we
 
 ---
 
-[← Previous: Ideation]({{ '/design/ideation/' | relative_url }}) &nbsp;·&nbsp; 7 of 13 &nbsp;·&nbsp; [Next: Evaluation →]({{ '/design/evaluation/' | relative_url }})
+[← Previous: Ideation]({{ '/design/ideation/' | relative_url }}) &nbsp;·&nbsp; 10 of 18 &nbsp;·&nbsp; [Next: Evaluation →]({{ '/design/evaluation/' | relative_url }})

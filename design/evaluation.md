@@ -67,4 +67,4 @@ The big problem was heuristic 9, which got a 4, the worst score possible. If the
 
 ---
 
-[← Previous: Prototyping]({{ '/design/prototyping/' | relative_url }}) &nbsp;·&nbsp; 8 of 13 &nbsp;·&nbsp; [Next: User interface design →]({{ '/design/ui-design/' | relative_url }})
+[← Previous: Prototyping]({{ '/design/prototyping/' | relative_url }}) &nbsp;·&nbsp; 11 of 18 &nbsp;·&nbsp; [Next: User interface design →]({{ '/design/ui-design/' | relative_url }})

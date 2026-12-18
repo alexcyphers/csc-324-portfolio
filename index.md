@@ -21,12 +21,21 @@ Required
 - [Medium-scale abstraction]({{ '/development/abstraction/' | relative_url }}) (3 questions)
 - [Medium-scale architecture]({{ '/development/architecture/' | relative_url }}) (3 questions)
 
+Advanced
+
+- [Domain-specific architecture]({{ '/development/domain-architecture/' | relative_url }}) (3 questions)
+- [Security]({{ '/development/security/' | relative_url }}) (3 questions)
+
 ## Verification
 
 Required
 
 - [Testing strategies]({{ '/verification/testing-strategies/' | relative_url }}) (3 questions)
 - [Testing infrastructure]({{ '/verification/testing-infrastructure/' | relative_url }}) (2 questions)
+
+Advanced
+
+- [Testing technologies]({{ '/verification/testing-technologies/' | relative_url }}) (4 questions)
 
 ## Design
 
@@ -40,6 +49,7 @@ Required
 Advanced
 
 - [User interface design]({{ '/design/ui-design/' | relative_url }}) (3 questions)
+- [Accessible design]({{ '/design/accessible-design/' | relative_url }}) (2 questions)
 
 ## Engineering
 
@@ -49,6 +59,10 @@ Required
 - [Self-learning]({{ '/engineering/self-learning/' | relative_url }}) (3 questions)
 - [Process]({{ '/engineering/process/' | relative_url }}) (3 questions)
 - [Collaboration]({{ '/engineering/collaboration/' | relative_url }}) (4 instances)
+
+## Quality
+
+- [Quality]({{ '/quality/' | relative_url }}) (2 questions)
 
 ---
 

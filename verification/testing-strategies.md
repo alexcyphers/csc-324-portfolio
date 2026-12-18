@@ -66,4 +66,4 @@ There are four kinds of tests:
 
 ---
 
-[← Previous: Medium-scale architecture]({{ '/development/architecture/' | relative_url }}) &nbsp;·&nbsp; 3 of 13 &nbsp;·&nbsp; [Next: Testing infrastructure →]({{ '/verification/testing-infrastructure/' | relative_url }})
+[← Previous: Security]({{ '/development/security/' | relative_url }}) &nbsp;·&nbsp; 5 of 18 &nbsp;·&nbsp; [Next: Testing infrastructure →]({{ '/verification/testing-infrastructure/' | relative_url }})

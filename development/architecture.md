@@ -67,4 +67,4 @@ The app talks to the daemon in JSON lines over the Unix socket. The daemon talks
 
 ---
 
-[← Previous: Medium-scale abstraction]({{ '/development/abstraction/' | relative_url }}) &nbsp;·&nbsp; 2 of 13 &nbsp;·&nbsp; [Next: Testing strategies →]({{ '/verification/testing-strategies/' | relative_url }})
+[← Previous: Medium-scale abstraction]({{ '/development/abstraction/' | relative_url }}) &nbsp;·&nbsp; 2 of 18 &nbsp;·&nbsp; [Next: Domain-specific architecture →]({{ '/development/domain-architecture/' | relative_url }})

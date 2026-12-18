@@ -48,4 +48,4 @@ What finally fixed it was adding the project folder and Gradle's folder to Defen
 
 ---
 
-[← Previous: User interface design]({{ '/design/ui-design/' | relative_url }}) &nbsp;·&nbsp; 10 of 13 &nbsp;·&nbsp; [Next: Self-learning →]({{ '/engineering/self-learning/' | relative_url }})
+[← Previous: Accessible design]({{ '/design/accessible-design/' | relative_url }}) &nbsp;·&nbsp; 14 of 18 &nbsp;·&nbsp; [Next: Self-learning →]({{ '/engineering/self-learning/' | relative_url }})
